@@ -62,7 +62,7 @@ export const About = () => {
                         <Box
                             sx={{
                                 position: "relative",
-                                paddingTop: "56.25%", // 16:9 ratio
+                                paddingTop: "56.25%",
                                 borderRadius: "8px",
                                 overflow: "hidden",
                             }}
