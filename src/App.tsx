@@ -1,25 +1,35 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useMemo, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './App.css';
+import { Box, Container, createTheme, PaletteMode, ThemeProvider } from '@mui/material';
+
+import getDesignTheme from './theme';
+import { Header } from './components/Header';
+import { Home } from './pages/Home';
+import { AboutHome } from './components/AboutHome';
+import { Footer } from './components/Footer';
+import { About } from './pages/About';
 
 function App() {
+  const [mode, setMode] = useState<PaletteMode>('light')
+  const theme = useMemo(() => getDesignTheme(mode), [mode])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <Box bgcolor={"background.default"} color={"text.primary"}>
+        <Router>
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            {/* <Route path="/products" element={<Products />} />
+        <Route path="/contact" element={<Contact />} /> */}
+          </Routes>
+          <Container>
+            <Footer />
+          </Container>
+        </Router>
+      </Box>
+    </ThemeProvider>
   );
 }
 
