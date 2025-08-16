@@ -2,15 +2,15 @@ import { Container, Typography, Box, Grid, Avatar, Rating } from "@mui/material"
 import { Star as StarIcon, StarBorder as StarBorderIcon } from "@mui/icons-material";
 export const CusFeedBack = () => {
     const FEEDBACK = [
-        { key: 1, cus_name: 'Maximilian', ava: 'https://www.editorsvn.com/wp-content/uploads/2024/11/cho-thue-tho-chup-anh-o-da-nang-7-20240827023025-zj9no.jpg', comment: 'The team and I have been using Duasama services extensively over the past year and there is no one I would rather trust to showcase my clients homes in the best way possible. He is prompt, reliable and has turned into a friend! Highly highly recommend.', rate: 5 },
-        { key: 2, cus_name: 'Sandy Nguyen', ava: 'https://www.editorsvn.com/wp-content/uploads/2024/11/thue-tho-chup-hinh-o-tphcm-3-1-20240827023239-1fb0h.jpg', comment: 'Duasma is doing very professional work, Cristal clear pictures and whatever he tells he delivers. I recommend him and I will call him for my future projects.', rate: 4 },
-        { key: 3, cus_name: 'Milan Hoang', ava: 'https://www.editorsvn.com/wp-content/uploads/2024/11/can-tho-20240827023127-uqmml.jpg', comment: 'Prompt, professional and courteous service. Photos were amazing. Highly recommend!', rate: 4.5 },
+        { key: 1, cus_name: 'Maximilian', ava: '/assets/images/home/custom_fb_ava/home_fb_ava_img1.jpg', comment: 'The team and I have been using Duasama services extensively over the past year and there is no one I would rather trust to showcase my clients homes in the best way possible. He is prompt, reliable and has turned into a friend! Highly highly recommend.', rate: 5 },
+        { key: 2, cus_name: 'Sandy Nguyen', ava: '/assets/images/home/custom_fb_ava/home_fb_ava_img2.jpg', comment: 'Duasma is doing very professional work, Cristal clear pictures and whatever he tells he delivers. I recommend him and I will call him for my future projects.', rate: 4 },
+        { key: 3, cus_name: 'Milan Hoang', ava: '/assets/images/home/custom_fb_ava/home_fb_ava_img3.jpg', comment: 'Prompt, professional and courteous service. Photos were amazing. Highly recommend!', rate: 4.5 },
     ]
     return (
         <Box
             sx={{
                 position: 'relative',
-                backgroundImage: `url('https://www.editorsvn.com/wp-content/uploads/2024/11/aaa.jpg')`,
+                backgroundImage: `url('/assets/images/home/custom_fb_ava/home_fb_bg.jpg')`,
                 backgroundSize: 'contain',
                 backgroundPosition: 'center',
                 py: 6,
@@ -41,7 +41,7 @@ export const CusFeedBack = () => {
                                             src={item.ava}
                                             sx={{ width: 142, height: 142 }}
                                         />
-                                        <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/a6-1.svg" alt="icon-mess" width={30} height={30} />
+                                        <img src="/assets/svg/home/fb_icon.svg" alt="icon-mess" width={30} height={30} />
                                         <Typography textAlign='center' fontSize={13}>{item.comment}</Typography>
                                     </Box>
                                     <Box sx={{ display: "flex", flexDirection: 'column', justifyContent: 'end', flex: 1, py: 2, alignItems: 'center', pt: 3 }}>

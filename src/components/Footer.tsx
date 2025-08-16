@@ -23,23 +23,23 @@ export const Footer = () => {
           <Typography variant="h6" sx={{ fontWeight: 600 }} mb={3} mt={5}>CUSTOMER SERVICE</Typography>
           <Stack spacing={1} color='#051f4d' mb={4}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/4.svg" width={26} height={26} />
+              <img src="/assets/svg/footer/return_shipping.svg" width={26} height={26} />
               <Typography>Returns & Shipping Policy</Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/5.svg" width={20} height={20} />
+              <img src="/assets/svg/footer/terms.svg" width={20} height={20} />
               <Typography>Terms of Use</Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/6.svg" width={24} height={24} />
+              <img src="/assets/svg/footer/privacy.svg" width={24} height={24} />
               <Typography>Privacy Policy</Typography>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/7.svg" width={24} height={24} />
+              <img src="/assets/svg/footer/contact.svg" width={24} height={24} />
               <Typography>Contact Us</Typography>
             </Box>
           </Stack>
-          <img src="https://www.editorsvn.com/wp-content/uploads/2024/11/aaaaa.png" />
+          <img src="/assets/images/home/pay.png" />
         </Grid>
         <Grid size={{xs: 12, sm: 12, md: 7}}>
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.1113070831784!2d105.7906327762177!3d20.988174880650924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ad00608da057%3A0x32dd67377b011013!2zY8O0bmcgdHkgZOG7qWEgU0FtYQ!5e0!3m2!1svi!2s!4v1755246202990!5m2!1svi!2s"

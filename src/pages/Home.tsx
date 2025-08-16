@@ -11,7 +11,6 @@ import { Footer } from '../components/Footer'
 export const Home = () => {
   return (
     <div>
-      <Hero/>
       <Container>
           <WhoWeAre/>
       </Container>
