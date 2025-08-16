@@ -1,21 +1,34 @@
-import { Box, Container, Typography, Slider, Card, CardMedia, ImageList, ImageListItem, styled, Grid } from "@mui/material"
-import React, { useMemo } from "react"
+import { Box, Container, Typography, ImageListItem, styled, Grid } from "@mui/material"
 
 export const Projects = () => {
     const ImgListItemCus = styled(ImageListItem)({
         overflow: 'hidden',
         img: {
-            transition: 'transform 1s ease-in-out',
+            opacity: 0,
+            transition: 'transform 1s ease-in-out'
         },
         '&:hover img': {
             transform: 'scale(1.2)',
         },
+        '& img': {
+            animation: 'slideIn 2s ease forwards',
+        },
+        '@keyframes slideIn': {
+            '0%': {
+                transform: 'translateX(-120px)',
+                opacity: 0,
+            },
+            '100%': {
+                transform: 'translateX(0)',
+                opacity: 1,
+            },
+        },
     })
     const PROJECTS = [
-        'https://www.editorsvn.com/wp-content/uploads/2024/11/11-20240524142353-vlhbx.jpg',
-        'https://www.editorsvn.com/wp-content/uploads/2024/11/14-scaley-close-1-20240524142559-m8hpv.jpg',
-        'https://www.editorsvn.com/wp-content/uploads/2024/11/76-mount-moogerah-dr-10-20240524142715-cgk37.jpg',
-        'https://www.editorsvn.com/wp-content/uploads/2024/11/80-maud-street-10-20240524142816-rxsn3.jpg',
+        '/assets/images/home/proj/home_proj_img1.jpg',
+        '/assets/images/home/proj/home_proj_img2.jpg',
+        '/assets/images/home/proj/home_proj_img3.jpg',
+        '/assets/images/home/proj/home_proj_img4.jpg',
     ]
 
     return (
@@ -25,14 +38,17 @@ export const Projects = () => {
                 <Typography color="text.secondary" sx={{ mb: 3 }}>
                     “With a commitment to prioritize quality, we are confident in our high-quality products.”
                 </Typography>
-                <Grid container spacing={2}>
+                <Grid container spacing={3}>
                     {PROJECTS.map((item, index) => (
-                        <Grid key={index} size={{xs: 12, sm: 6, md: 6}}>
+                        <Grid key={index} size={{ xs: 12, sm: 6, md: 6 }}>
                             <ImgListItemCus>
                                 <img
                                     src={item}
                                     alt={`img ${index}`}
                                     loading="lazy"
+                                    style={{
+                                        animationDelay: `${index * 0.3}s`
+                                    }}
                                 />
                             </ImgListItemCus>
                         </Grid>

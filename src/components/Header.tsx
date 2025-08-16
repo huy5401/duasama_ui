@@ -1,10 +1,30 @@
 import { AppBar, Toolbar, Box, Container, Typography, styled, Button, ButtonProps, IconButton, Drawer, List, ListItem, ListItemText, InputBase, Paper } from "@mui/material";
-import { AnchorHTMLAttributes, useState } from "react";
-import { Link, NavLink } from 'react-router-dom';
+import { AnchorHTMLAttributes, useEffect, useRef, useState } from "react";
+import { NavLink } from 'react-router-dom';
 import { Facebook, Instagram, MailOutline, Menu as MenuIcon, Search, Twitter } from "@mui/icons-material";
 export const Header = () => {
   const [open, setOpen] = useState(false);
-  const LOGO_ALT = 'https://www.editorsvn.com/wp-content/uploads/2024/11/abstract-illustrative-stream-studio-logo-tach-20240523012957-2exup-1.png'
+  const [sticky, setSticky] = useState(false);
+  const handleScrollToFooter = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const footer = document.getElementById("footer");
+    if (footer) {
+      footer.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+  useEffect(() => {
+    const handleScroll = () => {
+      const triggerPoint = 150;
+      if (window.scrollY > triggerPoint && !sticky) {
+        setSticky(true);
+      } else if (window.scrollY <= triggerPoint && sticky) {
+        setSticky(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [sticky]);
   const NAV_ITEMS = [
     { label: 'HOME', path: '/' },
     { label: 'ABOUT US', path: '/about' },
@@ -12,18 +32,33 @@ export const Header = () => {
     { label: 'CONTACT', path: '/contact' }
   ]
   const OUTER_LINKS = [
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/1.png', link: 'https://www.fiverr.com/duasamaez' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/whatsapp.svg', path: '#' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/instagram.svg', path: 'https://www.instagram.com/duasamavn/' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/facebook.svg', path: 'https://web.facebook.com/messages/t/100047106004969?_rdc=1&_rdr#' }
+    { icon: '/assets/images/header/header_img1.png', link: 'https://www.fiverr.com/duasamaez' },
+    { icon: '/assets/images/header/header_img2.svg', path: '#' },
+    { icon: '/assets/images/header/header_img3.svg', path: 'https://www.instagram.com/duasamavn/' },
+    { icon: '/assets/images/header/header_img4.svg', path: 'https://web.facebook.com/messages/t/100047106004969?_rdc=1&_rdr#' }
   ]
   const ButtonIcon = styled(Button)<ButtonProps & AnchorHTMLAttributes<HTMLAnchorElement>>({
     minWidth: 0,
     padding: 0,
     borderRadius: "50%",
   })
+
+  const AppBarCus = styled(AppBar)<{ stickyMode?: boolean }>(({ stickyMode }) => ({
+    color: 'transparent',
+    backgroundColor: '#000',
+    position: stickyMode ? "sticky" : "relative",
+    animation: stickyMode ? "slideDown 0.6s ease forwards" : "none",
+    '@keyframes slideDown': {
+      '0%': {
+        transform: 'translateY(-80px)'
+      },
+      '100%': {
+        transform: 'translateY(0)'
+      }
+    }
+  }))
   return (
-    <AppBar position="sticky" color="transparent" elevation={0} sx={{ backgroundColor: '#000', padding: '10px 0' }}>
+    <AppBarCus elevation={0} stickyMode={sticky}>
       <Container>
         <Toolbar sx={{ display: 'flex', justifyContent: 'center', paddingLeft: 0, paddingRight: 0, alignItems: 'center', gap: '20px' }}>
           <IconButton
@@ -33,20 +68,32 @@ export const Header = () => {
             <MenuIcon sx={{ fontSize: 30 }} />
           </IconButton>
           <Box component={NavLink} to="/" sx={{ display: 'flex', alignItems: 'center', mx: { xs: "auto", md: 0 } }}>
-            <Box component="img" src={LOGO_ALT} alt="Dua Sama" sx={{ height: 55 }} />
+            <Box component="img" src='/assets/images/home/logo_header.png' alt="Dua Sama" sx={{ height: 55 }} />
           </Box>
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: "20px" }}>
             {NAV_ITEMS.map(i => (
-              <NavLink
-                key={i.path}
-                to={i.path}
-                style={({ isActive }) => ({
-                  textDecoration: 'none',
-                  color: isActive ? 'rgb(255, 147, 57)' : '#FFF',
-                })}
-              >
-                <Typography variant="h6" fontWeight={600} fontSize='16px'>{i.label}</Typography>
-              </NavLink>
+              i.label === "CONTACT" ? (
+                <Typography
+                  key={i.path}
+                  variant="h6"
+                  fontWeight={600}
+                  fontSize='16px'
+                  sx={{ cursor: "pointer", color: "#FFF" }}
+                  onClick={handleScrollToFooter}
+                >
+                  {i.label}
+                </Typography>
+              ) :
+                (<NavLink
+                  key={i.path}
+                  to={i.path}
+                  style={({ isActive }) => ({
+                    textDecoration: 'none',
+                    color: isActive ? 'rgb(255, 147, 57)' : '#FFF',
+                  })}
+                >
+                  <Typography variant="h6" fontWeight={600} fontSize='16px'>{i.label}</Typography>
+                </NavLink>)
             ))}
           </Box>
           <Box alignItems='center' sx={{ display: { xs: 'none', sm: 'none', md: 'block' } }}>
@@ -92,11 +139,11 @@ export const Header = () => {
                   fontWeight: 600,
                   color: '#333',
                   "&:hover": {
-                    backgroundColor: "#f5f5f5", 
+                    backgroundColor: "#f5f5f5",
                     color: "rgb(255, 147, 57)",
                   },
                   py: 2
-                  
+
                 }}
               >
                 {item.label}
@@ -119,6 +166,6 @@ export const Header = () => {
           </List>
         </Box>
       </Drawer>
-    </AppBar>
+    </AppBarCus>
   )
 }

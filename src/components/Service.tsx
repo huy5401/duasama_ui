@@ -44,12 +44,12 @@ export const Service = () => {
         },
     }));
     const SERVICES = [
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/8d2a3334-20240524144326-hecmr.jpg', labelBtn: 'PHOTO EDITING' },
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/359917639_786526223473528_2166485239190093047_n-20240524144905-nr54a.jpg', labelBtn: 'DAY TO DUSK' },
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/00067-20240524145336-_swts.jpg', labelBtn: 'REMOVE OBJECT' },
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/00070-20240524145719-24ys7.jpg', labelBtn: 'VIRTUAL STAGING' },
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/01-20240524145911-544xe.jpg', labelBtn: 'FLOOR PLAN' },
-        { img: 'https://www.editorsvn.com/wp-content/uploads/2024/11/80-maud-street-10-20240524142816-rxsn3-1.jpg', labelBtn: 'VIDEO EDITING' }
+        { img: '/assets/images/home/service/home_service_img1.jpg', labelBtn: 'PHOTO EDITING' },
+        { img: '/assets/images/home/service/home_service_img2.jpg', labelBtn: 'DAY TO DUSK' },
+        { img: '/assets/images/home/service/home_service_img3.jpg', labelBtn: 'REMOVE OBJECT' },
+        { img: '/assets/images/home/service/home_service_img4.jpg', labelBtn: 'VIRTUAL STAGING' },
+        { img: '/assets/images/home/service/home_service_img5.jpg', labelBtn: 'FLOOR PLAN' },
+        { img: '/assets/images/home/service/home_service_img6.jpg', labelBtn: 'VIDEO EDITING' }
     ]
 
     const COURSES = [
@@ -59,7 +59,7 @@ export const Service = () => {
     ]
 
     return (
-        <Container sx={{ py: 2 }}>
+        <Container sx={{ p: 2 }}>
             <Box textAlign='center'>
                 <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
                     <Typography variant="h4" sx={{ fontWeight: 600, fontFamily: "'Bungee', sans-serif", py: 1, px: 15, borderBottom: '3px solid #333' }}>SERVICES</Typography>
@@ -95,7 +95,7 @@ export const Service = () => {
                                     {
                                         item.skills.map((skill, index) => (
                                             <Typography variant="h6" sx={{ py: 2, borderBottom: index !== item.skills.length - 1 ? "2px dashed #000" : "none" }}>
-                                                <img src="https://s.w.org/images/core/emoji/15.0.3/svg/25b6.svg" width={18} style={{ marginRight: '5px' }} />
+                                                <img src="/assets/svg/home/play.svg" width={18} style={{ marginRight: '5px' }} />
                                                 {skill}
                                             </Typography>
 

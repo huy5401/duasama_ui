@@ -1,7 +1,6 @@
 import { Box, Container, Grid, Typography, Stack, Button, styled } from "@mui/material"
 
 export const Hero = () => {
-  const LOGO_ALT = 'https://www.editorsvn.com/wp-content/uploads/2024/11/logowwed-1-e1730701466490.png'
   const CustomButton = styled(Button)({
     backgroundColor: 'rgb(240, 91, 97)',
     animation: 'pulse 1.2s infinite',
@@ -20,7 +19,7 @@ export const Hero = () => {
 
 
   return (
-    <Box sx={{ position: 'relative', overflow: 'hidden', height: {xs: '500px', sm: '550px', md: '600px'} }}>
+    <Box sx={{ position: 'relative', overflow: 'hidden', height: { xs: '500px', sm: '550px', md: '600px' } }}>
       <Box
         component="video"
         autoPlay
@@ -53,15 +52,15 @@ export const Hero = () => {
       />
       <Container sx={{ py: { xs: 6, md: 10 }, position: 'relative', zIndex: 2, height: '100%' }}>
         <Box sx={{ display: "flex", justifyContent: 'center', flexDirection: 'column', height: '100%', alignItems: 'center' }}>
-          <Box component="img" src={LOGO_ALT} alt="Logo" sx={{ opacity: 0.9, width: {xs: '240px' , sm: '300px', md: '360px'} }} />
+          <Box component="img" src='/assets/images/home/logo_hero.png' alt="Logo" sx={{ opacity: 0.9, width: { xs: '240px', sm: '300px', md: '360px' } }} />
           <Typography variant="h2" sx={{
-            fontFamily: "initial",
+            fontFamily: "'Alfa Slab One', cursive",
             fontWeight: 800,
             color: "rgb(255, 87, 87)",
             textShadow: 'rgb(0 0 0) 1px 2px 3px;',
             fontSize: {
-              xs: '1.5rem', 
-              sm: '2.5rem', 
+              xs: '1.5rem',
+              sm: '2.5rem',
               md: '3.5rem',
             }
           }}>

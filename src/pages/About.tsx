@@ -4,7 +4,7 @@ export const About = () => {
     return (
         <Box
             sx={{
-                backgroundImage: "linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://www.editorsvn.com/wp-content/uploads/2024/11/122e1f6c-4eeb-4cef-a4cd-052a01b0961c.jpg')",
+                backgroundImage: "linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('/assets/home/home_bg_about.jpg')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 py: 3,
@@ -17,7 +17,7 @@ export const About = () => {
                     <Grid sx={{ display: "flex", flexDirection: 'column', gap: 2, alignItems: 'center' }} size={{ xs: 12, sm: 6, md: 6 }}>
                         <Box px={{ xs: 4, sm: 6, md: 8 }}>
                             <img
-                                src="https://www.editorsvn.com/wp-content/uploads/2024/11/111-20240711032149-m3cwf.png"
+                                src="/assets/images/home/portrait.png"
                                 alt="About Us"
                                 style={{
                                     width: '100%',

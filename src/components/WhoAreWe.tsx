@@ -2,11 +2,11 @@ import { Container, Typography, Grid, Paper, Box } from "@mui/material"
 
 export const WhoWeAre = () => {
   const STATS = [
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/picture-300x300.png', label: 'Picture/Day', value: '2500' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/client-300x300.png', label: 'Customers', value: '120' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/heart-1-300x300.png', label: 'Followers', value: '1240' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/satisfied.png', label: 'Satisfied', value: '90' },
-    { icon: 'https://www.editorsvn.com/wp-content/uploads/2024/11/thumb-up.png', label: 'Likes', value: '3595' },
+    { icon: '/assets/images/home/whoweare/home_wwa_img1.png', label: 'Picture/Day', value: '2500' },
+    { icon: '/assets/images/home/whoweare/home_wwa_img2.png', label: 'Customers', value: '120' },
+    { icon: '/assets/images/home/whoweare/home_wwa_img3.png', label: 'Followers', value: '1240' },
+    { icon: '/assets/images/home/whoweare/home_wwa_img4.png', label: 'Satisfied', value: '90' },
+    { icon: '/assets/images/home/whoweare/home_wwa_img5.png', label: 'Likes', value: '3595' },
   ]
   return (
     <Box sx={{ py: { xs: 2, md: 4 }, textAlign: 'center', display: "flex", alignItems: 'center', flexDirection: 'column', gap: '12px' }}>
